@@ -1,0 +1,436 @@
+/* WC Loyalty Points — Frontend CSS v1.0.2 */
+:root {
+    --lp-purple: #cc1d3c;
+    --lp-purple2: #a8172f;
+    --lp-bg:     #FFF5F7;
+    --lp-border: #F5C0CB;
+    --lp-text:   #1A0008;
+    --lp-muted:  #7A4A52;
+    --lp-green:  #22C55E;
+    --lp-red:    #EF4444;
+    --lp-r:      14px;
+    --lp-rs:     10px;
+    --lp-sh:     0 4px 24px rgba(204,29,60,.08);
+    --lp-shm:    0 8px 32px rgba(204,29,60,.16);
+    --lp-hero-from: #cc1d3c;
+    --lp-hero-to:   #e8556e;
+}
+
+/* ── Wrap ──────────────────────────── */
+.wclp-wrap { max-width:900px; }
+
+/* ── Hero ──────────────────────────── */
+.wclp-hero {
+    background: linear-gradient(135deg, var(--lp-hero-from), var(--lp-hero-to));
+    border-radius: var(--lp-r);
+    padding: 32px 36px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+    color: #fff;
+    box-shadow: var(--lp-shm);
+}
+.wclp-hero-icon { font-size:52px; line-height:1; flex-shrink:0; }
+.wclp-hero-info { display:flex; flex-direction:column; gap:3px; }
+.wclp-hero-label { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; opacity:.8; }
+.wclp-hero-value { font-size:48px; font-weight:800; line-height:1.1; }
+.wclp-hero-sub   { font-size:13px; opacity:.75; }
+
+/* ── Section ───────────────────────── */
+.wclp-section { margin-bottom: 40px; }
+.wclp-h2 { font-size:20px; font-weight:700; color:var(--lp-text); margin:0 0 6px; }
+.wclp-desc { font-size:14px; color:var(--lp-muted); margin:0 0 20px; }
+
+/* ── Tier grid ─────────────────────── */
+.wclp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px,1fr));
+    gap: 16px;
+}
+.wclp-card {
+    background: #fff;
+    border: 2px solid var(--lp-border);
+    border-radius: var(--lp-r);
+    padding: 22px 18px;
+    text-align: center;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.wclp-card--off { opacity:.6; background:#fafafa; }
+.wclp-card--on  { border-color:var(--lp-purple); box-shadow:var(--lp-sh); }
+.wclp-card--on:hover { transform:translateY(-3px); box-shadow:var(--lp-shm); }
+.wclp-card-icon { font-size:36px; margin-bottom:10px; }
+.wclp-card-name { font-size:16px; font-weight:700; color:var(--lp-text); margin-bottom:4px; }
+.wclp-card-pct  { font-size:26px; font-weight:800; color:var(--lp-purple); margin-bottom:10px; }
+.wclp-card-status { font-size:12px; margin-bottom:10px; min-height:20px; }
+
+.wclp-badge-on  { background:#ECFDF5; color:#059669; font-weight:700; padding:3px 10px; border-radius:999px; }
+.wclp-badge-off { color:var(--lp-muted); }
+
+/* Progress bar */
+.wclp-bar {
+    height:7px; background:var(--lp-border);
+    border-radius:999px; overflow:hidden; margin-bottom:5px;
+}
+.wclp-bar-fill {
+    height:100%;
+    background: linear-gradient(90deg, var(--lp-purple2), var(--lp-purple));
+    border-radius:999px;
+    transition: width .7s cubic-bezier(.4,0,.2,1);
+}
+.wclp-card--off .wclp-bar-fill { background:#ccc; }
+.wclp-bar-label { font-size:11px; color:var(--lp-muted); margin-bottom:12px; }
+
+/* ── Buttons ───────────────────────── */
+.wclp-btn {
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    border:none; border-radius:999px; cursor:pointer;
+    font-size:13px; font-weight:600; transition:all .2s; padding:9px 18px;
+}
+.wclp-btn:focus-visible { outline:3px solid var(--lp-purple); outline-offset:3px; }
+
+.wclp-btn-redeem, .wclp-btn-redeem-checkout {
+    background:var(--lp-purple); color:#fff !important; width:100%;
+}
+.wclp-btn-redeem:hover:not(:disabled),
+.wclp-btn-redeem-checkout:hover:not(:disabled) { background:var(--lp-purple2); }
+
+.wclp-btn-locked {
+    background:#D1D1E0 !important; color:#888 !important;
+    cursor:not-allowed; width:100%; font-size:12px;
+}
+
+.wclp-btn-copy {
+    background:transparent; border:2px solid var(--lp-purple);
+    color:var(--lp-purple); white-space:nowrap;
+}
+.wclp-btn-copy:hover { background:var(--lp-purple); color:#fff; }
+.wclp-btn-copy.wclp-copied { background:var(--lp-green); border-color:var(--lp-green); color:#fff; }
+
+/* ── Status messages ───────────────── */
+#wclp-msg {
+    margin-top:20px; padding:12px 16px;
+    border-radius:var(--lp-rs); font-weight:600; font-size:14px;
+    animation: lpFadeIn .3s ease;
+}
+.wclp-msg-ok  { background:#ECFDF5; color:#065F46; border:1px solid #6EE7B7; }
+.wclp-msg-err { background:#FEF2F2; color:#991B1B; border:1px solid #FCA5A5; }
+
+/* ── Coupon cards ──────────────────── */
+.wclp-coupon {
+    background:#fff; border:2px dashed var(--lp-border);
+    border-radius:var(--lp-r); padding:16px 20px; margin-bottom:12px;
+    transition:border-color .2s;
+}
+.wclp-coupon:hover { border-color:var(--lp-purple); }
+.wclp-coupon-meta {
+    display:flex; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;
+}
+.wclp-coupon-tier  { font-weight:700; color:var(--lp-text); font-size:14px; }
+.wclp-coupon-disc  {
+    background:var(--lp-purple); color:#fff;
+    font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px;
+}
+.wclp-coupon-date  { color:var(--lp-muted); font-size:12px; margin-left:auto; }
+.wclp-coupon-row   { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.wclp-code {
+    flex:1; min-width:180px;
+    background:var(--lp-bg); border:1px solid var(--lp-border); border-radius:8px;
+    padding:9px 14px; font-family:'Courier New',monospace;
+    font-size:15px; font-weight:700; color:var(--lp-purple); letter-spacing:1px;
+}
+
+/* ── Checkout panel ────────────────── */
+.wclp-checkout {
+    background: linear-gradient(135deg, #FFF5F7, #FFE0E6);
+    border:2px solid var(--lp-border); border-radius:var(--lp-r);
+    padding:22px 26px; margin-bottom:24px;
+}
+.wclp-checkout-title {
+    display:flex; align-items:center; gap:8px;
+    font-size:17px; font-weight:700; color:var(--lp-purple); margin:0 0 10px;
+}
+.wclp-checkout-bal    { font-size:14px; color:var(--lp-text); margin-bottom:14px; }
+.wclp-checkout-bal strong { color:var(--lp-purple); }
+.wclp-checkout-subhead {
+    font-size:12px; font-weight:700; text-transform:uppercase;
+    letter-spacing:.05em; color:var(--lp-muted); margin:0 0 8px;
+}
+.wclp-checkout-coupon-row {
+    display:flex; align-items:center; gap:8px; margin-bottom:7px; flex-wrap:wrap;
+}
+.wclp-checkout-code {
+    font-family:'Courier New',monospace; font-weight:700;
+    color:var(--lp-purple); background:#fff;
+    padding:5px 10px; border-radius:6px; border:1px solid var(--lp-border);
+}
+.wclp-checkout-disc {
+    background:var(--lp-purple); color:#fff;
+    font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px;
+}
+.wclp-btn-apply {
+    background:var(--lp-green); color:#fff !important; border:none;
+    padding:7px 16px; border-radius:999px; font-size:13px; font-weight:600;
+    cursor:pointer; transition:opacity .2s;
+}
+.wclp-btn-apply:hover:not(:disabled) { opacity:.85; }
+.wclp-checkout-redeem-row {
+    display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+}
+#wclp-tier-select {
+    flex:1; min-width:200px; border:2px solid var(--lp-border);
+    border-radius:8px; padding:8px 10px; font-size:13px; background:#fff; color:var(--lp-text);
+}
+.wclp-btn-redeem-checkout { width:auto; padding:9px 20px; }
+#wclp-checkout-msg { margin-top:10px; font-size:13px; font-weight:600; min-height:18px; }
+.wclp-chk-ok  { color:#059669; }
+.wclp-chk-err { color:var(--lp-red); }
+
+/* ── Animation ─────────────────────── */
+@keyframes lpFadeIn {
+    from { opacity:0; transform:translateY(5px); }
+    to   { opacity:1; transform:none; }
+}
+
+/* ── Responsive ────────────────────── */
+@media (max-width:600px) {
+    .wclp-hero { flex-direction:column; text-align:center; padding:24px 20px; }
+    .wclp-hero-value { font-size:38px; }
+    .wclp-grid { grid-template-columns: 1fr 1fr; }
+    .wclp-coupon-date { margin-left:0; }
+    .wclp-checkout-redeem-row { flex-direction:column; }
+    #wclp-tier-select, .wclp-btn-redeem-checkout { width:100%; }
+}
+@media (max-width:380px) {
+    .wclp-grid { grid-template-columns:1fr; }
+}
+
+/* ── Birthday section ──────────────── */
+.wclp-bday-section { margin-bottom: 32px; }
+.wclp-bday-banner {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 22px; border-radius: var(--lp-r);
+    border: 2px solid; flex-wrap: wrap;
+}
+.wclp-bday-active   { background: #fff9ec; border-color: #f5a623; }
+.wclp-bday-claimed  { background: #ecfdf5; border-color: #22c55e; color: #065f46; font-weight:600; }
+.wclp-bday-upcoming { background: var(--lp-bg); border-color: var(--lp-border); color: var(--lp-muted); }
+.wclp-bday-setup    { background: var(--lp-bg); border-color: var(--lp-border); }
+.wclp-bday-emoji    { font-size: 32px; flex-shrink: 0; }
+.wclp-bday-text     { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.wclp-bday-text strong { font-size: 15px; color: var(--lp-text); }
+.wclp-bday-text span   { font-size: 13px; color: var(--lp-muted); }
+.wclp-bday-form     { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-left: auto; }
+.wclp-bday-form input[type="date"] {
+    border: 2px solid var(--lp-border); border-radius: 8px;
+    padding: 8px 10px; font-size: 13px; background: #fff; color: var(--lp-text);
+}
+.wclp-btn-bday, .wclp-btn-bday-save {
+    background: #f5a623; color: #fff !important; border: none;
+    border-radius: 999px; padding: 9px 20px; font-weight: 700; font-size: 13px;
+    cursor: pointer; white-space: nowrap; transition: opacity .2s;
+}
+.wclp-btn-bday:hover, .wclp-btn-bday-save:hover { opacity: .85; }
+
+/* Expiry notice in hero */
+.wclp-expiry-notice {
+    font-size: 12px; opacity: .8; margin-top: 4px;
+    background: rgba(255,255,255,.2); padding: 3px 10px;
+    border-radius: 999px; display: inline-block; width: fit-content;
+}
+
+/* Birthday coupon card accent */
+.wclp-coupon--bday { border-color: #f5a623; background: #fffbf0; }
+.wclp-coupon--bday .wclp-coupon-disc { background: #f5a623; }
+
+/* Excluded message on account page */
+.wclp-excluded-msg {
+    background: #fff5f7; border: 2px solid var(--lp-border);
+    border-radius: var(--lp-r); padding: 20px 24px; color: var(--lp-muted);
+}
+
+/* ── Custom message banners ────────── */
+.wclp-custom-msg {
+    display:flex; align-items:center; gap:12px;
+    padding:14px 18px; border-radius:var(--lp-r); margin-bottom:16px;
+    font-size:14px; font-weight:600; border:2px solid;
+}
+.wclp-msg-info  { background:#eff6ff; border-color:#93c5fd; color:#1e40af; }
+.wclp-msg-promo { background:#fff7ed; border-color:#fb923c; color:#9a3412; }
+.wclp-custom-msg-icon { font-size:20px; flex-shrink:0; }
+
+/* Checkout notice */
+.wclp-checkout-notice { padding:10px 14px; border-radius:8px; margin-bottom:12px; font-size:13px; font-weight:600; }
+.wclp-checkout-notice.wclp-msg-info  { background:#eff6ff; color:#1e40af; }
+.wclp-checkout-notice.wclp-msg-promo { background:#fff7ed; color:#9a3412; }
+
+/* Coupon expiry badges */
+.wclp-coupon-expiry       { font-size:12px; color:var(--lp-muted); margin-left:auto; }
+.wclp-expiry-urgent-badge { color:#b91c1c; font-size:12px; }
+.wclp-expiry-urgent       { font-size:12px; background:rgba(255,255,255,.25); padding:3px 10px; border-radius:999px; color:#fff; display:inline-block; margin-top:4px; font-weight:700; animation:lpPulse 2s infinite; }
+@keyframes lpPulse { 0%,100%{opacity:1} 50%{opacity:.7} }
+.wclp-checkout-exp { font-size:11px; color:var(--lp-muted); }
+
+/* Used coupon styles */
+.wclp-coupon--used  { opacity:.55; background:#f9f9f9; }
+.wclp-used-section  { margin-top:8px; }
+.wclp-used-badge    { background:#f0fdf4; color:#15803d; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; }
+.wclp-code--used    { text-decoration:line-through; color:var(--lp-muted); }
+
+/* Referral section */
+.wclp-referral-section { }
+.wclp-referral-card {
+    background:#fff; border:2px solid var(--lp-border); border-radius:var(--lp-r);
+    padding:22px 24px;
+}
+.wclp-referral-code-wrap { margin-bottom:16px; }
+.wclp-referral-label { display:block; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--lp-muted); margin-bottom:8px; }
+.wclp-referral-row   { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.wclp-ref-code       { font-size:18px; letter-spacing:2px; padding:10px 16px; }
+.wclp-btn-share {
+    background:transparent; border:2px solid var(--lp-purple); color:var(--lp-purple);
+    border-radius:999px; padding:9px 18px; font-size:13px; font-weight:600; cursor:pointer;
+}
+.wclp-btn-share:hover { background:var(--lp-purple); color:#fff; }
+.wclp-referral-stats { display:flex; gap:16px; flex-wrap:wrap; }
+.wclp-stat-pill      { background:var(--lp-bg); border:1px solid var(--lp-border); border-radius:12px; padding:12px 20px; text-align:center; min-width:100px; }
+.wclp-stat-num       { display:block; font-size:22px; font-weight:800; color:var(--lp-purple); }
+.wclp-stat-lbl       { display:block; font-size:11px; color:var(--lp-muted); text-transform:uppercase; letter-spacing:.05em; margin-top:2px; }
+
+/* ── Custom message banners ── */
+.wclp-custom-msg {
+    display:flex; align-items:center; gap:12px;
+    padding:14px 18px; border-radius:10px; margin-bottom:14px;
+    font-size:14px; font-weight:600;
+}
+.wclp-msg-info  { background:#eff6ff; border:1.5px solid #93c5fd; color:#1e40af; }
+.wclp-msg-promo { background:#fff7ed; border:1.5px solid #fdba74; color:#c2410c; }
+.wclp-custom-msg-icon { font-size:20px; flex-shrink:0; }
+.wclp-checkout-notice {
+    padding:10px 14px; border-radius:8px; margin-bottom:12px;
+    font-size:13px; font-weight:600;
+}
+
+/* ── Referral section ── */
+.wclp-referral-section { margin-top:8px; }
+.wclp-referral-card {
+    background:#fff; border:2px solid var(--lp-border);
+    border-radius:var(--lp-r); padding:20px 22px;
+}
+.wclp-referral-code-wrap { margin-bottom:14px; }
+.wclp-referral-label { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; color:var(--lp-muted); display:block; margin-bottom:8px; }
+.wclp-referral-row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+.wclp-ref-code { font-size:18px; letter-spacing:2px; background:var(--lp-bg); border:1.5px solid var(--lp-border); padding:10px 16px; }
+.wclp-btn-share { background:#fff; border:2px solid var(--lp-purple); color:var(--lp-purple); }
+.wclp-btn-share:hover { background:var(--lp-purple); color:#fff; }
+.wclp-referral-stats { display:flex; gap:16px; flex-wrap:wrap; }
+.wclp-stat-pill {
+    background:var(--lp-bg); border:1.5px solid var(--lp-border);
+    border-radius:10px; padding:12px 18px;
+    display:flex; flex-direction:column; align-items:center; gap:3px;
+}
+.wclp-stat-num { font-size:22px; font-weight:800; color:var(--lp-purple); }
+.wclp-stat-lbl { font-size:11px; color:var(--lp-muted); font-weight:600; text-transform:uppercase; letter-spacing:.05em; }
+
+/* ── Coupon expiry badge ── */
+.wclp-coupon-expiry { font-size:11px; color:var(--lp-muted); margin-left:auto; }
+.wclp-expiry-urgent-badge { color:#d97706; font-size:11px; }
+.wclp-expiry-urgent { background:rgba(255,255,255,.25); border-radius:999px; padding:3px 10px; display:inline-block; color:#fde68a; font-size:12px; }
+
+/* ── Used coupons ── */
+.wclp-used-section { opacity:.8; }
+.wclp-coupon--used { border-style:dashed; opacity:.65; }
+.wclp-code--used { color:var(--lp-muted) !important; text-decoration:line-through; }
+.wclp-used-badge { background:#dcfce7; color:#15803d; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; }
+
+/* ── Checkout expiry ── */
+.wclp-checkout-exp { font-size:11px; color:#94a3b8; }
+
+/* ── Free product tier card ── */
+.wclp-card-product-img {
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+}
+.wclp-product-thumb {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid var(--lp-border);
+    display: block;
+}
+.wclp-card--on .wclp-product-thumb { border-color: var(--lp-purple); }
+.wclp-product-thumb-placeholder {
+    width: 80px; height: 80px;
+    background: var(--lp-bg);
+    border: 2px solid var(--lp-border);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+}
+.wclp-free-badge {
+    display: inline-block;
+    background: var(--lp-purple);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+}
+.wclp-free-product-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--lp-text);
+    line-height: 1.3;
+    margin-top: 2px;
+}
+
+/* ── Free product value + product link ── */
+.wclp-free-product-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--lp-muted);
+    margin-top: 3px;
+}
+.wclp-btn-product-link {
+    background: transparent;
+    border: 2px solid var(--lp-purple);
+    color: var(--lp-purple) !important;
+    text-decoration: none;
+    padding: 7px 14px;
+    font-size: 12px;
+    white-space: nowrap;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all .2s;
+}
+.wclp-btn-product-link:hover {
+    background: var(--lp-purple);
+    color: #fff !important;
+}
+.wclp-coupon-disc--free {
+    background: #059669 !important;
+}
+
+/* ── Already claimed button ── */
+.wclp-btn-claimed {
+    background: #dcfce7 !important;
+    color: #15803d !important;
+    cursor: not-allowed;
+    width: 100%;
+    font-size: 12px;
+    border: 2px solid #86efac;
+}
+
+/* ── Checkout free product disc badge ── */
+.wclp-checkout-disc--free {
+    background: #059669 !important;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

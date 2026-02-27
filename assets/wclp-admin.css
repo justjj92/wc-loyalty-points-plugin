@@ -1,0 +1,160 @@
+/* WC Loyalty Points — Admin CSS v1.2.0 */
+:root {
+    --wa-red:    #cc1d3c;
+    --wa-red2:   #a8172f;
+    --wa-border: #e2e8f0;
+    --wa-bg:     #fff5f7;
+    --wa-text:   #1a0008;
+}
+
+/* ── Layout ── */
+.wclp-admin-wrap { max-width: 1100px; }
+.wclp-members-wrap { max-width: 75vw !important; min-width: 900px; }
+
+/* ── Cards ── */
+.wclp-card {
+    background: #fff;
+    border: 1px solid var(--wa-border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 6px rgba(0,0,0,.04);
+}
+.wclp-card h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--wa-red);
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ffe0e6;
+}
+
+/* ── Toggle ── */
+.wclp-toggle {
+    position: relative;
+    display: inline-block;
+    width: 52px; height: 28px;
+    vertical-align: middle;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+.wclp-toggle input { opacity:0; width:0; height:0; position:absolute; }
+.wclp-slider, .wclp-toggle-slider {
+    position: absolute; inset: 0;
+    background: #cbd5e1; border-radius: 999px;
+    cursor: pointer; transition: background .3s;
+}
+.wclp-slider::before, .wclp-toggle-slider::before {
+    content: ''; position: absolute;
+    width: 20px; height: 20px; left: 4px; bottom: 4px;
+    background: #fff; border-radius: 50%;
+    transition: transform .3s; box-shadow: 0 2px 4px rgba(0,0,0,.2);
+}
+.wclp-toggle input:checked + .wclp-slider,
+.wclp-toggle input:checked + .wclp-toggle-slider { background: var(--wa-red); }
+.wclp-toggle input:checked + .wclp-slider::before,
+.wclp-toggle input:checked + .wclp-toggle-slider::before { transform: translateX(24px); }
+.wclp-toggle input:focus-visible + .wclp-slider,
+.wclp-toggle input:focus-visible + .wclp-toggle-slider { outline: 3px solid var(--wa-red); outline-offset: 2px; }
+.wclp-toggle-lbl, .wclp-toggle-label { font-weight:600; font-size:14px; vertical-align:middle; }
+
+/* ── Tiers table ── */
+.wclp-tiers-tbl { width:100%; border-collapse:collapse; margin-bottom:8px; }
+.wclp-tiers-tbl thead th {
+    background: #fff5f7; padding: 9px 12px; text-align:left;
+    font-size:12px; font-weight:700; text-transform:uppercase;
+    letter-spacing:.05em; color:#7a4a52; border-bottom:2px solid #ffd0da;
+}
+.wclp-tiers-tbl td { padding:8px 12px; border-bottom:1px solid #ffe8ec; vertical-align:middle; }
+.wclp-tiers-tbl tr:hover td { background:#fff5f7; }
+.wclp-rm-tier, .wclp-remove-tier { color:#ef4444 !important; border-color:#ef4444 !important; font-size:12px !important; }
+.wclp-rm-tier:hover { background:#fef2f2 !important; }
+#wclp-add-tier {
+    border:2px dashed var(--wa-red) !important; color:var(--wa-red) !important;
+    font-weight:600 !important; border-radius:8px !important;
+    padding:6px 16px !important; background:#fff5f7 !important;
+    margin-top:10px !important; transition:background .2s !important;
+}
+#wclp-add-tier:hover { background:#ffe0e6 !important; }
+
+/* ── Custom messages ── */
+.wclp-msg-row { margin-bottom:8px; }
+.wclp-msg-row-inner {
+    display:flex; gap:8px; align-items:center; flex-wrap:wrap;
+    background:#f8fafc; border:1px solid var(--wa-border);
+    border-radius:8px; padding:8px 12px;
+}
+#wclp-add-msg {
+    border:2px dashed #94a3b8 !important; color:#64748b !important;
+    background:#f8fafc !important; border-radius:8px !important;
+    padding:6px 16px !important; margin-top:6px !important;
+}
+
+/* ── Members table ── */
+.wclp-members-tbl th, .wclp-members-tbl td { vertical-align:middle; padding:9px 10px; font-size:13px; }
+.wclp-member-toolbar { display:flex; gap:8px; align-items:center; margin-bottom:14px; flex-wrap:wrap; }
+.wclp-member-toolbar input[type="search"] { min-width:220px; border-radius:8px !important; padding:7px 12px !important; }
+.wclp-member-count { margin-left:auto; color:#64748b; font-size:13px; }
+.wclp-inline-form { display:flex; gap:5px; flex-wrap:wrap; align-items:center; }
+.wclp-role-badge { color:#94a3b8; text-transform:capitalize; font-size:11px; }
+.wclp-row-excluded td { opacity:.6; }
+
+/* ── Pills ── */
+.wclp-pts-pill { display:inline-block; background:#ffe0e6; color:var(--wa-red); font-weight:700; font-size:13px; padding:3px 10px; border-radius:999px; }
+.wclp-pts-zero { display:inline-block; background:#f1f5f9; color:#94a3b8; font-size:13px; padding:3px 10px; border-radius:999px; }
+.wclp-excluded-pill { display:inline-block; background:#fee2e2; color:#b91c1c; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; }
+.wclp-excluded-list { background:#fff7ed !important; color:#c2410c !important; border:1px solid #fdba74; }
+
+/* ── Exclude/enroll buttons ── */
+.wclp-btn-exclude { background:#fee2e2 !important; color:#b91c1c !important; border-color:#fca5a5 !important; font-size:12px !important; }
+.wclp-btn-exclude:hover { background:#fecaca !important; }
+.wclp-btn-enroll  { background:#dcfce7 !important; color:#15803d !important; border-color:#86efac !important; font-size:12px !important; }
+.wclp-btn-enroll:hover { background:#bbf7d0 !important; }
+
+/* ── Log type badges ── */
+.wclp-log-type { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+.wclp-log-earn     { background:#dcfce7; color:#15803d; }
+.wclp-log-redeem   { background:#ffe0e6; color:#cc1d3c; }
+.wclp-log-refund   { background:#fef9c3; color:#854d0e; }
+.wclp-log-expire   { background:#f1f5f9; color:#64748b; }
+.wclp-log-manual   { background:#ede9fe; color:#6d28d9; }
+.wclp-log-backfill { background:#e0f2fe; color:#0369a1; }
+.wclp-log-referral { background:#fce7f3; color:#be185d; }
+.wclp-log-completed { background:#dcfce7; color:#15803d; }
+.wclp-log-pending   { background:#fef9c3; color:#854d0e; }
+.wclp-log-processing { background:#e0f2fe; color:#0369a1; }
+
+/* ── Member detail ── */
+.wclp-detail-summary {
+    display:flex; gap:16px; flex-wrap:wrap;
+    background:#fff; border:1px solid var(--wa-border);
+    border-radius:12px; padding:20px 24px; margin-bottom:20px;
+}
+.wclp-detail-stat { display:flex; flex-direction:column; align-items:center; gap:4px; min-width:100px; }
+.wclp-detail-stat-num { font-size:28px; font-weight:800; line-height:1; }
+.wclp-detail-stat-lbl { font-size:11px; color:#94a3b8; text-transform:uppercase; letter-spacing:.05em; font-weight:600; }
+.wclp-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+@media (max-width:1100px) { .wclp-detail-grid { grid-template-columns:1fr; } }
+.wclp-detail-card { /* uses .wclp-card */ }
+
+/* ── Reports ── */
+.wclp-report-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap:14px; margin-bottom:20px;
+}
+.wclp-report-card {
+    background:#fff; border:1px solid var(--wa-border);
+    border-radius:12px; padding:18px 16px;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    box-shadow:0 1px 4px rgba(0,0,0,.04);
+}
+.wclp-report-icon { font-size:26px; }
+.wclp-report-num  { font-size:26px; font-weight:800; line-height:1; }
+.wclp-report-lbl  { font-size:11px; color:#64748b; text-transform:uppercase; letter-spacing:.05em; font-weight:600; text-align:center; }
+
+/* ── Email template card ── */
+.wclp-email-card .wclp-code-editor { font-family:monospace; border:1px solid var(--wa-border); border-radius:8px; }
+
+/* ── Exclusion textarea ── */
+#excluded_emails { font-family:monospace; font-size:13px; }

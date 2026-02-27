@@ -1,39 +1,81 @@
 # WC Loyalty Points Plugin
 
-A WordPress plugin for WooCommerce that manages and tracks customer loyalty points.
+A complete WooCommerce loyalty rewards plugin. No third-party dependencies.
 
-## Features
-
-- Track customer loyalty points
-- Redeem points for discounts
-- Automated point allocation
-- Point expiration management
-- Admin dashboard for point management
+---
 
 ## Installation
 
-1. Download the plugin files
-2. Upload to `/wp-content/plugins/wc-loyalty-points-plugin/`
-3. Activate the plugin in WordPress admin
-4. Configure settings in WooCommerce > Loyalty Points
+1. Upload the `wc-loyalty-points` folder to `/wp-content/plugins/`
+2. Activate the plugin via **Plugins → Installed Plugins**
+3. Go to **Settings → Permalinks** and click **Save Changes** (flushes rewrite rules so the account tab works)
+4. Configure your tiers at **Loyalty Points → Settings**
 
-## Usage
+---
 
-- Customers earn points with each purchase
-- Points can be redeemed for store credit or discounts
-- Admins can manually adjust customer points
-- View loyalty reports and analytics
+## Features
+
+### Customer-Facing
+- **Account tab** — "Loyalty Points" tab in My Account with:
+  - Animated points balance hero card
+  - Tier cards showing progress bars, lock/unlock states
+  - Multiple tiers can be unlocked simultaneously
+  - Redeeming deducts points and locks tiers accordingly
+  - Generated coupon cards appear below with one-click copy button
+- **Checkout panel** — Appears above order notes, lets customers:
+  - See their point balance
+  - Apply existing unused coupon codes
+  - Redeem points for a new coupon and auto-apply it in one click
+
+### Admin
+- **Loyalty Points → Settings**
+  - Enable/Disable toggle (hides everything from customers when off)
+  - Points-per-dollar rate
+  - Add / remove / edit tiers (label, points threshold, % discount)
+- **Loyalty Points → All Members**
+  - Table of every user with a points balance
+  - Manual point adjustment (positive or negative) with optional reason note
+
+### Technical
+- Every redemption generates a **unique coupon code** (never static)
+- Coupons are restricted to the redeeming customer's email
+- Coupons expire in 90 days, single-use
+- Points are awarded when order status changes to **Completed**
+- Points are stored in `wp_usermeta` (`_wclp_points`)
+- Full history logged to `wp_loyalty_points_log` table
+- Double-award prevention via order meta
+
+---
+
+## Tier Behavior
+
+| State | Condition |
+|-------|-----------|
+| Locked (visible, greyed out) | Points < tier threshold |
+| Unlocked (active) | Points ≥ tier threshold |
+| After redemption | Points are deducted; tiers below new balance stay active |
+
+Multiple tiers can be unlocked at once. Redeeming a tier deducts its point cost, which may drop the customer below other tier thresholds.
+
+---
+
+## File Structure
+
+```
+wc-loyalty-points/
+├── wc-loyalty-points.php   ← Main plugin file
+├── assets/
+│   ├── wclp.css            ← Frontend styles
+│   ├── wclp.js             ← Frontend JS (account + checkout)
+│   ├── wclp-admin.css      ← Admin styles
+│   └── wclp-admin.js       ← Admin JS (tier editor)
+└── README.md
+```
+
+---
 
 ## Requirements
 
-- WordPress 5.0 or higher
-- WooCommerce 3.0 or higher
-- PHP 7.2 or higher
-
-## Support
-
-For issues and feature requests, please visit the [GitHub repository](https://github.com/justjj92/wc-loyalty-points-plugin).
-
-## License
-
-This plugin is licensed under the GPL v2 or later.
+- WordPress 5.8+
+- WooCommerce 6.0+
+- PHP 7.4+
